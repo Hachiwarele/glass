@@ -8,6 +8,7 @@ npm run dev
 ```
 
 公開用ファイルは `npm run build` で `dist/` に生成されます。プレビューは `npm run preview` で起動できます。
+`main` に反映された変更は GitHub Actions がビルドし、[GitHub Pages](https://hachiwarele.github.io/glass/) に公開します。
 
 - 集中25分・小休憩5分・長休憩15分。計測は終了時刻を基準にし、ページを再読み込みしても継続します。
 - タスクは端末の現地日付ごとに保存されます。タスク、背景設定、タイマーは同じブラウザのローカルストレージを使います。
