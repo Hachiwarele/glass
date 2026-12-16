@@ -15,7 +15,7 @@ npm run dev
 
 ## Liquid Glass UI
 
-2枚のカードに [Liquid Glass UI の GlassCard](https://liquidglass.onemorethink.dev/docs/card) を使用しています。公式の [Card レジストリ](https://liquidglass.onemorethink.dev/r/card.json) から取得した4ファイルを `src/components/liquid-glass/` に収録しています。WebGL2が利用できない環境や動きの軽減を有効にした環境では、CSSのガラス表現に切り替わります。
+2枚のカードに [Liquid Glass UI の GlassCard](https://liquidglass.onemorethink.dev/docs/card) を使用しています。公式の [Card レジストリ](https://liquidglass.onemorethink.dev/r/card.json) から取得した4ファイルを `src/components/liquid-glass/` に収録しています。WebGL2が利用できない環境ではCSSのガラス表現に切り替わります。動きを減らす設定では、ライブラリがガラスの動きを抑えます。
 
 Liquid Glass UI は [MITライセンス](https://github.com/bilalgursen/liquid-glass/blob/main/LICENSE) です。著作権表示と許諾文は [public/liquid-glass-LICENSE.txt](public/liquid-glass-LICENSE.txt) にあり、ビルドにも含まれます。
 
