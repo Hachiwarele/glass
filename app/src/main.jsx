@@ -3,7 +3,20 @@ import { createRoot } from 'react-dom/client';
 import { GlassCard } from './components/liquid-glass/glass-card';
 import './style.css';
 
-const cardOptics = { tintColor: "#10292e", dark: { tintColor: "#10292e" } };
+const cardOptics = {
+  tintColor: '#10272e',
+  bendMode: 'bezel',
+  bendDepth: 0.27,
+  refraction: 2.35,
+  zoom: 1.045,
+  dispersion: 0.55,
+  rimShine: 1,
+  borderColor: '#e5f8ff',
+  borderAlpha: 0.28,
+  borderWidth: 1.1,
+  frostMix: 0.38,
+  saturation: 1.18,
+};
 const modes = { focus: ['集中', 25], short: ['小休憩', 5], long: ['長休憩', 15] };
 const scenes = [
   ['lake', '夕暮れの湖'],
@@ -90,7 +103,10 @@ function App() {
   }
 
   return <div className="app" data-scene={scene}>
-    <div className="landscape" aria-hidden="true"/>
+    <div className="landscape" aria-hidden="true">
+      <img src={`${import.meta.env.BASE_URL}alpine-lake.webp`} alt="" fetchPriority="high"/>
+      <div className="scene-shade"/>
+    </div>
     <header className="topbar">
       <div className="brand"><span className="brand-mark"><Icon name="window"/></span><span>窓辺<small>MADOBE</small></span></div>
       <div className="wallpaper">
@@ -107,7 +123,7 @@ function App() {
         <p>ひと息ついて、今日のひとつを始めよう。</p>
       </div>
       <div className="dashboard">
-        <GlassCard className="panel rounded-madobe timer-panel" tint={0.52} blur={10} optics={cardOptics} role="region" aria-labelledby="timer-title">
+        <GlassCard className="panel rounded-madobe timer-panel" tint={0.20} blur={7} optics={cardOptics} role="region" aria-labelledby="timer-title">
           <h2 id="timer-title"><span className="heading-icon"><Icon name="timer"/></span> 集中タイマー</h2>
           <div className="modes" role="group" aria-label="タイマーのモード">
             {Object.entries(modes).map(([key, [label]]) => <button key={key} type="button" aria-pressed={timer.mode === key} onClick={() => { if (key !== timer.mode) setTimer(newTimer(key)); }}>{label}</button>)}
@@ -121,7 +137,7 @@ function App() {
             <button className="icon-button" type="button" onClick={() => setTimer(newTimer(timer.mode))} aria-label="タイマーをリセット"><Icon name="reset"/></button>
           </div>
         </GlassCard>
-        <GlassCard className="panel rounded-madobe tasks-panel" tint={0.52} blur={10} optics={cardOptics} role="region" aria-labelledby="tasks-title">
+        <GlassCard className="panel rounded-madobe tasks-panel" tint={0.20} blur={7} optics={cardOptics} role="region" aria-labelledby="tasks-title">
           <div className="tasks-header">
             <h2 id="tasks-title"><span className="heading-icon"><Icon name="list"/></span> 今日のタスク</h2>
             <span className="count" aria-label={`${tasks.length}件中${done}件完了`}>{done} / {tasks.length}</span>
